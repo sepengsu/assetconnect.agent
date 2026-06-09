@@ -1,0 +1,35 @@
+[project]
+name = "assetconnect-agent"
+version = "0.2.0"
+description = "AssetConnect MCP server, client, and agent for Unity realvirtual/game4automation."
+readme = "README_ko.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.8.0",
+    "pydantic>=2.7",
+    "websockets>=12.0",
+]
+
+[project.optional-dependencies]
+agent = [
+    "langchain>=0.3",
+    "langchain-mcp-adapters>=0.1",
+    "langgraph>=0.2",
+]
+
+[project.scripts]
+assetconnect-server = "server.run_official:main"
+assetconnect-sync-official = "server.sync_official:main"
+assetconnect-check-unity = "client.check_unity:main"
+assetconnect-write-config = "client.write_config:main"
+assetconnect-agent = "agent.cli:main"
+
+[tool.uv]
+package = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
